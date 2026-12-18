@@ -6,7 +6,7 @@
 #    By: me <me@student.42.fr>                      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/18 02:55:05 by me                #+#    #+#              #
-#    Updated: 2026/12/18 03:28:54 by me               ###   ########.fr        #
+#    Updated: 2026/12/18 03:43:19 by me               ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,9 +30,6 @@ DEPS	=	$(OBJ:.o=.d)
 
 all: $(ELF) $(BIN)
 
-$(BUILD):
-	@mkdir -p $@
-
 $(BUILD)%.o: %.s
 	@mkdir -p $(dir $@)
 	$(CC) $(FLAGS) -c $< -o $@
@@ -54,7 +51,7 @@ clean:
 	rm -rf $(BUILD)
 
 fclean: clean
-	rm $(BIN)
+	rm -f $(BIN)
 
 re: fclean all
 
