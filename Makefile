@@ -6,7 +6,7 @@
 #    By: me <me@student.42.fr>                      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/18 02:55:05 by me                #+#    #+#              #
-#    Updated: 2026/12/18 03:11:33 by me               ###   ########.fr        #
+#    Updated: 2026/12/18 03:28:54 by me               ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ BUILD	=	.build/
 
 LD_SCRIPT	=	linker_script.ld
 
-OBJ	= .build/boot.o .build/blink.o
+OBJ = $(patsubst %.s,$(BUILD)%.o,$(patsubst %.c,$(BUILD)%.o,$(SRC)))
 
 ELF	=	$(BUILD)blink.elf
 

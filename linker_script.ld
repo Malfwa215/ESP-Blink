@@ -6,8 +6,9 @@ MEMORY {
 SECTIONS {
 	.literal : { *(.literal) *(.literal.*) } > IRAM
 	.text : { *(.text) *(.text.*) } > IRAM
-	.data : {} > DRAM
-	.bss : {} > DRAM
+	.data   : { *(.data)   *(.data.*)   } > DRAM
+	.rodata : { *(.rodata) *(.rodata.*) } > DRAM
+	.bss    : { *(.bss) *(.bss.*) *(COMMON) } > DRAM
 }
 
 PROVIDE(_stack_top = ORIGIN(DRAM) + LENGTH(DRAM));
