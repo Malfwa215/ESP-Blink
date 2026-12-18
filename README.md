@@ -9,14 +9,20 @@ you, by doing it yourself once.
 
 ## What is actually hand-written here
 
+Everything in this repository, the C included. There is no SDK, no HAL and no
+libc — nothing to call that would do the work for you.
+
 - **The linker script** — memory map read from the ESP32 Technical Reference
   Manual (chapter 3, Table 3.3-2), sections placed in IRAM and DRAM.
 - **The boot stub** — `boot.s` sets the stack pointer before the first C call,
   then jumps into the C code. Nothing does this for you: the boot ROM hands over
   with `a1` (the stack pointer) undefined.
+- **The C code** — `blink.c` is the whole program: `init_esp` disarms the
+  watchdogs and routes GPIO2, `blink` toggles the pin. Every step is a write to
+  a register address taken from the manual; there is no `gpio_set_level()` to
+  call, only `0x3FF4_4024` and the write-only set and clear registers.
 - **The watchdog shutdown** — the boot ROM arms two watchdogs and never disarms
   them. Each has *two* enable bits, which is the part nobody expects.
-- **The pin configuration** — IO_MUX routing, then the GPIO output registers.
 
 ## Files
 
